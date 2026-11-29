@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One small edit, without starting over | Sidney Magaña</title>
+<meta name="description" content="Sidney Magaña’s interactive prototype for keeping creative work moving during AI image revisions.">
+<link rel="canonical" href="https://sidneymagana.github.io/portfolio/one-small-edit/">
+<style>
+.site-nav{background:#050914;color:#f4f7ff}.site-nav-inner{max-width:1080px;margin:auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.site-nav a{color:inherit;text-decoration:none}.site-nav a:hover{text-decoration:underline}.site-name{font-weight:700;letter-spacing:.09em;font-size:14px}.skip-link{position:absolute;left:16px;top:-80px;padding:8px;background:white;color:#050914;z-index:5}.skip-link:focus{top:8px}
+*{box-sizing:border-box}body{margin:0;background:#f7f3ea;color:#282822;font:16px/1.6 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:56px 24px}header{border-top:2px solid;padding:26px 0 30px}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.035em;margin:12px 0 18px}h1{font-size:clamp(48px,8vw,94px);max-width:820px}h2{font-size:36px}p{margin:0 0 15px;max-width:68ch}.meta{font-size:13px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:#495744}.lead{font-size:20px}.panel{border:1px solid #b0ab9d;background:#fffdf7;border-radius:16px;overflow:hidden}.stage{display:grid;grid-template-columns:1fr 1fr}.scene{min-height:300px;position:relative;overflow:hidden;background:linear-gradient(148deg,#a5a588 0%,#d3d0a8 48%,#a99c6f 49%,#735743 70%,#574034 100%);display:grid;place-items:center}.scene:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 20%,#2f231d29 20% 21%,transparent 21% 42%);pointer-events:none}.cup{z-index:1;width:105px;height:94px;border-radius:7px 7px 33px 33px;background:linear-gradient(110deg,#745b43,#ae8965);position:relative;box-shadow:10px 18px 24px #3b261d88}.cup:after{content:"";position:absolute;left:94%;top:14px;width:32px;height:38px;border:11px solid #a1805e;border-radius:0 30px 30px 0}.ivory .cup{background:linear-gradient(110deg,#d5c3a2,#fff4db)}.ivory .cup:after{border-color:#eee0c5}.selected .cup{outline:2px dashed #fff;outline-offset:9px}.scene-label{position:absolute;bottom:12px;left:16px;background:#29291f;color:white;padding:2px 9px;border-radius:4px;font-size:13px}.controls{padding:24px}.steps{padding:10px 24px;border-bottom:1px solid #d9d4c6;font-size:14px;color:#495744}.steps strong{color:#20251e;text-decoration:underline;text-underline-offset:4px}button{font:inherit;border:1px solid #455243;padding:7px 13px;border-radius:6px;color:#fff;background:#394739;cursor:pointer;margin:4px 7px 4px 0}button.secondary{background:transparent;color:#394739}button:disabled{opacity:.55;cursor:default}textarea{display:block;width:100%;font:inherit;border:1px solid #777;border-radius:6px;padding:8px;margin-bottom:8px}section.notes{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:34px}.notes article{border-top:1px solid #a9a294;padding-top:10px}ul{padding-left:20px}footer{margin-top:26px;border-top:1px solid #a9a294;padding-top:14px;font-size:14px}@media(max-width:700px){main{padding:25px 16px}.stage,section.notes{grid-template-columns:1fr}.scene{min-height:230px}}@media print{main{padding:10px}button{display:none}.panel,.notes article{break-inside:avoid}}
+</style></head><body><a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Portfolio navigation"><div class="site-nav-inner"><a class="site-name" href="/">SIDNEY MAGAÑA</a><a href="/portfolio/#creative">← Back to Portfolio</a></div></nav>
+<main id="main">
+<header><div class="meta">Sidney Magaña · Creative workflow case study</div><h1>One small edit,<br>without starting over</h1><p class="lead">How might a designer revise one detail in an AI-assisted campaign image, keep working during generation, and verify the change before handoff?</p><p>A seasonal gifting campaign inspired the scenario. The campaign needed editable creative and traceable image sources. This prototype simulates a single revision on an illustrative still life.</p>
+<p><strong>Design question:</strong> How much of the wait actually blocks the designer?</p></header><div class="panel">
+<div class="steps" id="steps"></div>
+<div class="stage">
+<div class="scene" id="scene" role="img" aria-label="Illustrative campaign mug"><div class="cup"></div><span class="scene-label" id="sceneLabel"></span></div>
+<div class="controls">
+<div class="meta" id="state" role="status"></div>
+<div id="select"><h2>Select the edit</h2><p>Change the ceramic mug to warm ivory. In the campaign photo, preserve the hands, person, window light and crop. Keep the headline and brand layers editable.</p><button id="selectMug">Select mug</button><button id="generate" disabled>Generate preview</button></div>
+<div id="work" hidden><h2>Keep working</h2><p>The preview runs in the background. Refine the caption while you wait.</p><label for="caption">Caption draft</label><textarea id="caption" rows="3">Let the tea stay warm. Give her a little room to exhale.</textarea><button id="review" disabled>Review preview</button></div>
+<div id="compare" hidden><h2>Compare and approve</h2><p>Toggle between the original and the preview. Check the mug edge, lighting and protected areas before requesting a final render.</p><button class="secondary" id="before">View original</button><button class="secondary" id="after">View preview</button><button id="approve">Approve preview</button><p id="approval" hidden>Preview approved locally. A production handoff would carry the source asset, selection, revision, approved version and placement permissions.</p></div>
+<button id="reset" class="secondary" hidden>Start over</button>
+</div></div></div>
+<section class="notes">
+<article><h2>Why this workflow</h2><p>Keep the original available and make the selected region explicit. Give the designer another task while the edit runs. Put the comparison before the full-quality render so an unwanted change can be caught early.</p><p>Test a lower-cost preview where the model supports it. A preview that misses fine details around a hand or handle could cause extra rework. Check the final render against the approved preview before delivery.</p></article>
+<article><h2>How I’d test it</h2><p>Run the same masked recolour in Firefly and use this prototype to test the interaction separately. Give each participant an equivalent photo and the same caption task, and alternate the order of the two workflows.</p><ul><li>Record time to preview and time spent waiting without productive work.</li><li>Check for changes outside the mask and log attempts, full renders and visible credits.</li><li>Ask reviewers to identify the approved version and find its source and permissions.</li></ul></article>
+</section>
+<footer>Prototype status · The mug recolour and queue are simulated. A live Firefly trial, credit usage and participant results are pending.</footer>
+</main><script>
+const byId = id => document.getElementById(id);
+const stages = ["Select", "Keep working", "Compare"];
+const views = ["select", "work", "compare"];
+let timer;
+function showStage(index, message) {
+  byId("steps").replaceChildren(...stages.flatMap((label, i) => {
+    const item = document.createElement(i === index ? "strong" : "span");
+    item.textContent = label;
+    if (i === index) item.setAttribute("aria-current", "step");
+    return i ? [document.createTextNode("  /  "), item] : [item];
+  }));
+  views.forEach((view, i) => { byId(view).hidden = index !== i; });
+  byId("state").textContent = message;
+  byId("reset").hidden = index === 0;
+}
+function showImage(isPreview) {
+  byId("scene").classList.toggle("ivory", isPreview);
+  const label = isPreview ? "Warm ivory · simulated preview" : "Original · warm brown";
+  byId("sceneLabel").textContent = label;
+  byId("scene").setAttribute("aria-label", "Illustrative mug. " + label);
+}
+byId("selectMug").onclick = () => {
+  byId("scene").classList.add("selected");
+  byId("selectMug").setAttribute("aria-pressed", "true");
+  byId("generate").disabled = false;
+  byId("state").textContent = "Mug selected";
+};
+byId("generate").onclick = () => {
+  byId("scene").classList.remove("selected");
+  showStage(1, "Simulated preview in progress");
+  byId("caption").focus();
+  timer = setTimeout(() => {
+    byId("state").textContent = "Simulated preview ready";
+    byId("review").disabled = false;
+  }, 2400);
+};
+byId("review").onclick = () => {
+  showStage(2, "Preview ready for review");
+  showImage(true);
+  byId("before").focus();
+};
+byId("before").onclick = () => showImage(false);
+byId("after").onclick = () => showImage(true);
+byId("approve").onclick = () => {
+  showImage(true);
+  byId("approval").hidden = false;
+  byId("state").textContent = "Preview approved";
+};
+function reset() {
+  clearTimeout(timer);
+  byId("review").disabled = true;
+  byId("generate").disabled = true;
+  byId("selectMug").setAttribute("aria-pressed", "false");
+  byId("approval").hidden = true;
+  byId("scene").classList.remove("selected");
+  showImage(false);
+  showStage(0, "Interactive concept");
+}
+byId("reset").onclick = () => {
+  reset();
+  byId("selectMug").focus();
+};
+reset();
+</script></body></html>
